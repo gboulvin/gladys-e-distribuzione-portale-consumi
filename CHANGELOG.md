@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the e-distribuzione Portale integration, created from the Gladys JavaScript template.
+- First version of the e-distribuzione Portale integration: hourly electricity consumption of Italian meters (one device per POD, 30-minute and daily kWh features).
+- Scene triggers `new_consumption` and `portal_error`, scene action `refresh_consumption`, dashboard widget `consumption`, and a "Test the connection and refresh" action.
+- English, French, German and Spanish texts, documentation and cover image.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1): no upgrade.
+
+### Removed
+
+- The template's demo devices, weather example, scenes and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-e-distribuzione-portale-consumi/commits/main

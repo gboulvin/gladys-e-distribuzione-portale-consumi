@@ -1,12 +1,12 @@
 # e-distribuzione Portale
 
-Consommation horaire des compteurs italiens
+Hourly electricity consumption of Italian meters (cloud, Italy only).
 
-_Intégration e-distribuzione Portale Consumi pour Gladys Assistant._
+_Consommation électrique horaire des compteurs italiens._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
-> Status: in development. Follow the progress in the [issues](https://github.com/gboulvin/gladys-e-distribuzione-portale-consumi/issues).
+> Status: in development. The portal endpoints in `src/portal.js` are assumptions, to check against the real portal.
 
 ## Install
 

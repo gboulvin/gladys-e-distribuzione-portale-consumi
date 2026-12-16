@@ -3,177 +3,266 @@
   "type": "device",
   "name": "e-distribuzione Portale",
   "description": {
-    "en": "Consommation horaire des compteurs italiens",
-    "fr": "Intégration e-distribuzione Portale Consumi pour Gladys Assistant.",
-    "de": "e-distribuzione Portale Consumi-Integration für Gladys Assistant.",
-    "es": "Integración de e-distribuzione Portale Consumi para Gladys Assistant."
+    "en": "Hourly electricity consumption of Italian meters",
+    "fr": "Consommation électrique horaire des compteurs italiens",
+    "de": "Stündlicher Stromverbrauch italienischer Zähler",
+    "es": "Consumo eléctrico horario de contadores italianos"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-e-distribuzione-portale-consumi:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-e-distribuzione-portale-consumi/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the login of your e-distribuzione customer area and the POD of each meter (printed on your bill, e.g. IT001E12345678).",
+        "fr": "Saisissez l'identifiant de votre espace client e-distribuzione et le POD de chaque compteur (sur votre facture, ex. IT001E12345678).",
+        "de": "Geben Sie Ihre Zugangsdaten für den e-distribuzione-Kundenbereich und den POD jedes Zählers ein (auf Ihrer Rechnung, z. B. IT001E12345678).",
+        "es": "Introduzca el usuario de su área cliente e-distribuzione y el POD de cada contador (en su factura, p. ej. IT001E12345678)."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.e-distribuzione.it",
+          "label": {
+            "en": "e-distribuzione website",
+            "fr": "Site e-distribuzione",
+            "de": "Website von e-distribuzione",
+            "es": "Sitio de e-distribuzione"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "Portal username",
+        "fr": "Identifiant du portail",
+        "de": "Benutzername des Portals",
+        "es": "Usuario del portal"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.fr",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Portal password",
+        "fr": "Mot de passe du portail",
+        "de": "Passwort des Portals",
+        "es": "Contraseña del portal"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "pods",
+      "type": "string",
+      "label": {
+        "en": "POD of the meters",
+        "fr": "POD des compteurs",
+        "de": "POD der Zähler",
+        "es": "POD de los contadores"
+      },
+      "description": {
+        "en": "One or several POD, separated by commas.",
+        "fr": "Un ou plusieurs POD, séparés par des virgules.",
+        "de": "Ein oder mehrere POD, durch Kommas getrennt.",
+        "es": "Uno o varios POD, separados por comas."
+      },
+      "placeholder": {
+        "en": "IT001E12345678",
+        "fr": "IT001E12345678",
+        "de": "IT001E12345678",
+        "es": "IT001E12345678"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the portal is read, in seconds (15 minutes minimum): it publishes hourly data.",
+        "fr": "Fréquence de lecture du portail, en secondes (15 minutes minimum) : il publie des données horaires.",
+        "de": "Wie oft das Portal gelesen wird, in Sekunden (mindestens 15 Minuten): es liefert Stundenwerte.",
+        "es": "Frecuencia de lectura del portal, en segundos (mínimo 15 minutos): publica datos horarios."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 3600,
+      "min": 900,
+      "max": 86400
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection and refresh",
+        "fr": "Tester la connexion et actualiser",
+        "de": "Verbindung testen und aktualisieren",
+        "es": "Probar la conexión y actualizar"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_consumption",
+      "label": {
+        "en": "New hourly consumption",
+        "fr": "Nouvelle consommation horaire",
+        "de": "Neuer Stundenverbrauch",
+        "es": "Nuevo consumo horario"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The portal published a new hour for a meter.",
+        "fr": "Le portail a publié une nouvelle heure pour un compteur.",
+        "de": "Das Portal hat eine neue Stunde für einen Zähler veröffentlicht.",
+        "es": "El portal ha publicado una nueva hora de un contador."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "pod",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "POD",
+            "fr": "POD",
+            "de": "POD",
+            "es": "POD"
+          }
+        },
+        {
+          "key": "kwh",
+          "type": "number",
+          "label": {
+            "en": "Consumption of the hour (kWh)",
+            "fr": "Consommation de l'heure (kWh)",
+            "de": "Verbrauch der Stunde (kWh)",
+            "es": "Consumo de la hora (kWh)"
+          }
+        },
+        {
+          "key": "hour",
+          "type": "string",
+          "label": {
+            "en": "Start of the hour (ISO)",
+            "fr": "Début de l'heure (ISO)",
+            "de": "Beginn der Stunde (ISO)",
+            "es": "Inicio de la hora (ISO)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "portal_error",
+      "label": {
+        "en": "Portal unreachable",
+        "fr": "Portail en erreur",
+        "de": "Portal nicht erreichbar",
+        "es": "Portal con error"
+      },
+      "description": {
+        "en": "Reading the portal failed (once per outage, not at every retry).",
+        "fr": "La lecture du portail a échoué (une fois par panne, pas à chaque tentative).",
+        "de": "Das Lesen des Portals ist fehlgeschlagen (einmal pro Ausfall, nicht bei jedem Versuch).",
+        "es": "La lectura del portal falló (una vez por avería, no en cada reintento)."
+      },
+      "variables": [
+        {
+          "key": "error",
+          "type": "string",
+          "label": {
+            "en": "Error",
+            "fr": "Erreur",
+            "de": "Fehler",
+            "es": "Error"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_consumption",
+      "label": {
+        "en": "Refresh the consumption",
+        "fr": "Actualiser la consommation",
+        "de": "Verbrauch aktualisieren",
+        "es": "Actualizar el consumo"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the e-distribuzione portal now and publish the new hours.",
+        "fr": "Lit le portail e-distribuzione maintenant et publie les nouvelles heures.",
+        "de": "Liest das e-distribuzione-Portal jetzt und veröffentlicht neue Stunden.",
+        "es": "Lee ahora el portal e-distribuzione y publica las nuevas horas."
+      },
+      "timeout_seconds": 60,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "hours",
+          "type": "number",
+          "label": {
+            "en": "Hourly readings received",
+            "fr": "Relevés horaires reçus",
+            "de": "Empfangene Stundenwerte",
+            "es": "Lecturas horarias recibidas"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "consumption",
+      "label": {
+        "en": "Electricity consumption",
+        "fr": "Consommation électrique",
+        "de": "Stromverbrauch",
+        "es": "Consumo eléctrico"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Yesterday’s consumption, portal status and a refresh button.",
+        "fr": "Consommation de la veille, état du portail et bouton d’actualisation.",
+        "de": "Verbrauch von gestern, Portalstatus und Aktualisierungsknopf.",
+        "es": "Consumo de ayer, estado del portal y botón de actualización."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 60
     }
-  ]
+  ],
+  "countries": ["IT"]
 }
